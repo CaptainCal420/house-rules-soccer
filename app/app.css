@@ -1,0 +1,27 @@
+/* House Rules Soccer as an app, and the tablet layout. */
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
+@media(hover:none){
+ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ #pad,#pad *{touch-action:none}
+}
+/* tablet, sideways: one-line logo above the menu so nothing overlaps */
+@media(hover:none) and (orientation:landscape) and (min-width:900px) and (max-width:1300px) and (min-height:600px){
+ body[data-mode=home] #logo{font-size:clamp(20px,2.15vw,29px);white-space:nowrap;flex:none}
+ body[data-mode=home] header{flex-wrap:nowrap;gap:6px}
+ body[data-mode=home] #menu:not([hidden]){flex-wrap:nowrap;gap:5px;width:auto}
+ body[data-mode=home] header button{font-size:clamp(10.5px,1vw,13px)!important;padding:12px 9px!important;white-space:nowrap;flex:none;min-width:0!important}
+}
+#getApp{grid-column:1/-1;background:linear-gradient(180deg,#36d17a,#14904b)!important}
+#turnIt{position:fixed;inset:0;z-index:60;display:none;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#17407af2,#060d1ef7)}
+#turnIt i{font-style:normal;font-size:84px;animation:turnIt 2.2s ease-in-out infinite}
+#turnIt b{font-size:32px;color:#d8ff3a}#turnIt button{border-radius:99px;padding:12px 22px;background:#ffffff1c;border:1px solid #ffffff40;color:#fff}
+@keyframes turnIt{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media(hover:none) and (orientation:portrait){#turnIt:not(.no){display:grid}}
+.appSheet{position:fixed;inset:0;z-index:70;background:#040a18c9;display:grid;place-items:center;padding:20px}
+.appCard{width:min(560px,100%);max-height:92vh;overflow:auto;background:linear-gradient(170deg,#16325f,#0a1530);border:1px solid #ffffff38;border-radius:24px;padding:22px 24px;text-align:left}
+.appCard h2{margin:0 0 6px;color:#d8ff3a;font:italic 900 26px Arial}.appCard h3{margin:16px 0 2px;font-size:17px}
+.appCard p,.appCard li{font-size:15px;font-weight:600;line-height:1.55;color:#cfdcf2;margin:4px 0}.appCard ol{margin:8px 0;padding-left:22px}
+.appCard li b,.appCard p b{color:#fff}
+.appCard button{border-radius:99px;padding:12px 20px;font-size:15px;background:#2a68c9;border:1px solid #ffffff40;color:#fff;margin:8px 6px 0 0}.appCard button.done{background:linear-gradient(180deg,#dcff52,#a7d81c);color:#0a1730}
+.appCard input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #7fa4dc;background:#fff;color:#0a1730;-webkit-user-select:text;user-select:text;margin-top:6px}
+.appBar{height:12px;border-radius:9px;background:#ffffff26;overflow:hidden;margin:6px 0}.appBar i{display:block;height:100%;background:linear-gradient(90deg,#3eedff,#d8ff3a)}
