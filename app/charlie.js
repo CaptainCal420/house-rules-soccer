@@ -22,7 +22,7 @@
  /* from seconds to video frames: real speed up to the leap, slow in the air, real speed down */
  const LEAP=.62,HANG=.92,LAND=LEAP+HANG,START=.27;
  const frameAt=r=>r<LEAP?UP-(LEAP-r)*30:r<LAND?UP+(DOWN-UP)*(r-LEAP)/HANG:DOWN+(r-LAND)*30;
- for(let i=0;i<2;i++)CHAT['p0_siu~'+i]='SIUUUUU!';
+ for(let i=0;i<2;i++)CHAT['p0_siu~'+i]='SUUUUUU!';
  const RUN=1.35,SHOW=3.35,ALL=6.5,scored=(s,own)=>!own&&s&&!s.k&&s.j&&who(s)===0;
  startParty=(f=>()=>{f();if(fiesta&&scored(fiesta.star,fiesta.own)){Object.assign(fiesta,{siu:true,a:RUN,len:ALL,hit:false});
   // he saves his breath for the shout; whoever wanted to answer him does it afterwards
@@ -61,7 +61,8 @@
   const name=star.p.name.toUpperCase(),out=1-c1((T-.15)*5);
   if(out>.01){const z=mx(2.5,1,outq(F.age*3.4));C.save();C.globalAlpha=c1(F.age*6)*out;C.translate(60,H*.62);C.scale(z,z);fitText('GOAL!',0,0,96,'#ffffff','left',620);C.restore();
    if(F.age>.28){const v=outq((F.age-.28)*4)*out,x=60-(1-v)*620;plate(x-8,H*.62+14,Math.min(470,60+name.length*27),46,t.c+'ee',14);fitText(name,x+10,H*.62+49,37,'#ffffff','left',430);fitText((star.g>1?star.g+' GOALS TODAY':'FIRST OF THE DAY')+(F.help?'   ·   ASSIST: '+F.help.p.name.toUpperCase():''),x+2,H*.62+88,22,'#ffe08a','left',520)}}
-  if(down){const v=T-LAND,z=mx(2.9,1,outq(v*4.2))*(1+.02*Math.sin(v*9)),long=Math.min(6,1+Math.floor(v*9));C.save();C.globalAlpha=c1(v*8)*c1((ALL-F.age)*4);C.translate(600,H-30);C.scale(z,z);C.rotate(-.025);fitText('SI'+'U'.repeat(long)+'!',0,0,92,'#ffde3a','center',980);C.restore();
+  if(down&&T-LAND<1.8)$('chat').hidden=true;
+  if(down){const v=T-LAND,z=mx(2.9,1,outq(v*4.2))*(1+.02*Math.sin(v*9)),long=Math.min(7,2+Math.floor(v*9));C.save();C.globalAlpha=c1(v*8)*c1((ALL-F.age)*4);C.translate(600,H-30);C.scale(z,z);C.rotate(-.025);fitText('S'+'U'.repeat(long)+'!',0,0,92,'#ffde3a','center',980);C.restore();
    if(v<.16){C.fillStyle='rgba(255,255,255,'+.75*(1-v/.16)+')';C.fillRect(0,0,1200,H)}}
   if(n===2&&r<.12){C.fillStyle='rgba(255,255,255,'+.6*(1-r/.12)+')';C.fillRect(0,0,1200,H)}
   C=ctx}
