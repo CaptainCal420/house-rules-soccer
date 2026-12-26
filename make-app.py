@@ -80,6 +80,9 @@ one("window.gfxLost=()=>{window.gfxDown=true;", "window.gfxLost=()=>{window.gfxD
 # a steady, cooler picture on tablets: start a little under the sharpest setting
 one("cap3=1.6\n", "cap3=matchMedia('(hover:none)').matches?1.4:1.6\n")
 
+# ---- Charlie's own goal celebration (app/charlie.js): let the character rig play it ----
+one('V));let Be=e.slide?', 'V));let su=t.win&&t.dance===8&&window.SIU;Se("siu",su?1:0,26,V=>{su&&(c.su=t.beat||0);window.SIU?.pose(c.su||0,V,{Ta,Ae})});su&&(ie=window.SIU.lift(c.su));let Be=e.slide?')
+
 # ---- code in files of its own ----
 def scripts():
     global s
@@ -106,7 +109,7 @@ s = re.sub(r'<title>.*?</title>', '', s, count=1, flags=re.S)
 one('<meta charset=utf-8>', '<meta charset=utf-8>' + head)
 one('<div id=webLoad', f'<link rel=stylesheet href="{ver("app.css")}">\n<div id=webLoad')
 i = s.rindex('</script>') + 9
-s = s[:i] + f'<script src="{ver("app.js")}"></script>' + s[i:]
+s = s[:i] + f'<script src="{ver("charlie.js")}"></script><script src="{ver("app.js")}"></script>' + s[i:]
 if re.search(b64 + '{5000,}', s): print('note: something large is still inside index.html')
 (root / 'index.html').write_text(s, encoding='utf-8', newline='\n')
 

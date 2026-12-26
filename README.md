@@ -13,3 +13,5 @@ small parts (`files/`) so it loads faster, uses less memory and works offline as
 Do not copy the one-file game over `index.html` and push it without step 2: the app would stop updating.
 If the script says "The game changed", a line it rewrites was edited; update that line in `make-app.py`.
 App screens and tablet layout: `app/app.js`, `app/app.css`. Offline part: `app/sw.template.js`.
+
+Charlie's goal celebration (from the home video): `app/charlie.js`. It is added on top of every new version by `make-app.py`.
