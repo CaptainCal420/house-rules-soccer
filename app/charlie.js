@@ -61,7 +61,7 @@
   C=ctx}
 
  /* Locker room: Charlie's "Celebrate" button shows it too, unless another celebration was picked for him */
- if(typeof window.renderSquad==='function'){let since=0,was=false;window.renderSquad=(f=>(c,o,cast,...x)=>{
+ const wait=setInterval(()=>{if(typeof window.renderSquad!=='function'||!window.stage3)return;clearInterval(wait);let since=0,was=false;window.renderSquad=(f=>(c,o,cast,...x)=>{
   if(o?.dressing&&cast?.length===1){const q=cast[0],on=!!q.win&&!q.p.k&&q.p.p?.face===0&&!q.p.p.kit?.dance;if(on&&!was)since=clock;was=on;if(on)cast=[{...q,dance:8,beat:frameAt(START-.1+(clock-since)%4.4),pace:0}]}
-  return f(c,o,cast,...x)})(window.renderSquad)}
+  return f(c,o,cast,...x)})(window.renderSquad)},300);
 })();
