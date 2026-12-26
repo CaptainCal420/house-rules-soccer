@@ -28,6 +28,8 @@ b64 = r'[A-Za-z0-9+/=]'
 # ---- sounds: a few packs instead of 785 pieces of text ----
 i = s.index('const clips={"'); j = s.index('}', i) + 1
 clips = json.loads(s[i + len('const clips='):j])
+# Charlie's shout after his own celebration (same created voice as his other lines)
+for n, f in enumerate(sorted((root / 'app/voice').glob('charlie-siu-*.mp3'))): clips[f'p0_siu~{n}'] = base64.b64encode(f.read_bytes()).decode()
 STEMS = {'beat', 'drums', 'bass', 'guitar', 'attack', 'danger', 'epic', 'menu', 'bed'}
 say = lambda k: k not in STEMS and re.match(r'(mic|p\d+_|[a-z]+\d?~)', k)
 kind = lambda k: 3 if re.match(r'bz[A-Z]', k) else 1 if k in STEMS else 2 if say(k) else 0
@@ -114,7 +116,7 @@ if re.search(b64 + '{5000,}', s): print('note: something large is still inside i
 (root / 'index.html').write_text(s, encoding='utf-8', newline='\n')
 
 # ---- list of files for the app ----
-SKIP = {'sw.js', 'files.json', 'make-app.py', 'README.md', 'app/sw.template.js', '.nojekyll'}
+SKIP = {'app/voice/charlie-siu-0.mp3', 'app/voice/charlie-siu-1.mp3', 'sw.js', 'files.json', 'make-app.py', 'README.md', 'app/sw.template.js', '.nojekyll'}
 files = []
 for p in sorted(root.rglob('*')):
     n = p.relative_to(root).as_posix()

@@ -15,3 +15,4 @@ If the script says "The game changed", a line it rewrites was edited; update tha
 App screens and tablet layout: `app/app.js`, `app/app.css`. Offline part: `app/sw.template.js`.
 
 Charlie's goal celebration (from the home video): `app/charlie.js`. It is added on top of every new version by `make-app.py`.
+Charlie's shout: `app/voice/`, added by `make-app.py` as `p0_siu` (ElevenLabs voice loY1uopAz31XyhAEhNSa, the same as his other lines).

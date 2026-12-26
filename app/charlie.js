@@ -22,8 +22,11 @@
  /* from seconds to video frames: real speed up to the leap, slow in the air, real speed down */
  const LEAP=.62,HANG=.92,LAND=LEAP+HANG,START=.27;
  const frameAt=r=>r<LEAP?UP-(LEAP-r)*30:r<LAND?UP+(DOWN-UP)*(r-LEAP)/HANG:DOWN+(r-LAND)*30;
+ for(let i=0;i<2;i++)CHAT['p0_siu~'+i]='SIUUUUU!';
  const RUN=1.35,SHOW=3.35,ALL=6.5,scored=(s,own)=>!own&&s&&!s.k&&s.j&&who(s)===0;
- startParty=(f=>()=>{f();if(fiesta&&scored(fiesta.star,fiesta.own))Object.assign(fiesta,{siu:true,a:RUN,len:ALL,hit:false})})(startParty);
+ startParty=(f=>()=>{f();if(fiesta&&scored(fiesta.star,fiesta.own)){Object.assign(fiesta,{siu:true,a:RUN,len:ALL,hit:false});
+  // he saves his breath for the shout; whoever wanted to answer him does it afterwards
+  if(has('p0_siu')){const later=chatWall()+RUN+LAND+1.9;chatQ=chatQ.filter(q=>q.f!==0);for(const q of chatQ){q.from=Math.max(q.from,later);q.till=Math.max(q.till,later+4)}}}})(startParty);
  fiestaFrame=(f=>dt=>fiesta.siu?show(dt):f(dt))(fiestaFrame);
  function show(dt){
   skipLabel('cutReplay');
@@ -46,6 +49,9 @@
    }
    cast=[hero(),...mob];
    if(down&&!F.hit){F.hit=true;quakeAt=performance.now();rumble(1,420);smp('boom',1);smp('crush',.7,{rate:.75});smp('roar',1);
+    if(has('p0_siu')&&onTeam(0)){chat(0,'siu',{pri:3,now:true});$('chat').hidden=true;
+     // the crowd steps back for his shout, then comes roaring back
+     if(sfx&&ac?.state==='running'){const g=sfx.gain,t=ac.currentTime,full=prefs.fx/100;g.setTargetAtTime(full*.24,t+.16,.05);g.setTargetAtTime(full,t+1.75,.16)}}
     for(const [R,l,w] of [[190,.7,.05],[330,1,.14]])wave(cx,y,R,l<1?'#ffe27a':t.c,l,1.2,w);
     for(let i=0;i<10;i++)puff(cx+Math.cos(i*.63)*26,y+Math.sin(i*.63)*20,6,15,'#dfe8c4',{o:.34,vx:Math.cos(i*.63)*70,vy:Math.sin(i*.63)*60,vz:10})}
    if(down)flames.push(...jets([[cx-150,cy-125],[cx+150,cy-125],[cx-215,cy-70],[cx+215,cy-70]],'#ff4a08','#ffc25a',1.1+.7*Math.exp(-(T-LAND)*3)));
