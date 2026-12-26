@@ -25,3 +25,4 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-touch-c
 .appCard button{border-radius:99px;padding:12px 20px;font-size:15px;background:#2a68c9;border:1px solid #ffffff40;color:#fff;margin:8px 6px 0 0}.appCard button.done{background:linear-gradient(180deg,#dcff52,#a7d81c);color:#0a1730}
 .appCard input{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #7fa4dc;background:#fff;color:#0a1730;-webkit-user-select:text;user-select:text;margin-top:6px}
 .appBar{height:12px;border-radius:9px;background:#ffffff26;overflow:hidden;margin:6px 0}.appBar i{display:block;height:100%;background:linear-gradient(90deg,#3eedff,#d8ff3a)}
+#newVersion{grid-column:1/-1;background:linear-gradient(180deg,#ffe27a,#f0b21e)!important;color:#0a1730!important}

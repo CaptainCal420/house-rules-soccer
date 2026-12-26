@@ -25,7 +25,7 @@
  async function fill(){
   if(!('serviceWorker'in navigator)||!('caches'in window))return;
   try{
-   await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});await navigator.serviceWorker.ready;
+   await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});await navigator.serviceWorker.ready;
    const notes=await caches.open(BOX),fresh=await fetch('files.json',{cache:'no-cache'}).then(r=>r.ok?r:null,()=>null);if(fresh)await notes.put('./files.json',fresh.clone());
    const from=fresh||await notes.match('./files.json');if(!from)throw 0;
    const list=await from.json(),box=await caches.open('hrs-game'),root=new URL('./',location.href).href,key=f=>root+f[0]+'?h='+f[1],have=new Set((await box.keys()).map(r=>r.url));
@@ -54,6 +54,15 @@
  if(touch){
   const t=document.createElement('div');t.id='turnIt';t.innerHTML='<i>📱</i><b>TURN IT SIDEWAYS</b><span>Soccer needs the wide screen.</span><button>Play this way anyway</button>';t.querySelector('button').onclick=()=>t.classList.add('no');document.body.append(t);
   for(const k of ['gesturestart','contextmenu','dblclick'])document.addEventListener(k,e=>{if(!e.target.closest?.('input'))e.preventDefault()},{passive:false});
+ }
+ /* a new version: switch to it if nobody has touched anything yet, otherwise offer it on the menu. Never during a match. */
+ if('serviceWorker'in navigator){
+  const sw=navigator.serviceWorker,had=!!sw.controller,started=performance.now();let ready=false,touched=false;
+  for(const k of ['pointerdown','keydown'])addEventListener(k,()=>touched=true,{capture:true,once:true});
+  sw.addEventListener('controllerchange',()=>{if(!had||ready)return;ready=true;
+   const mode=document.body.dataset.mode;if(!touched&&(!mode||mode==='home')&&performance.now()-started<90000)return location.reload();
+   if(!minis)return;const b=document.createElement('button');b.id='newVersion';b.textContent='New version ready! Tap to update';b.onclick=()=>location.reload();minis.prepend(b)});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sw.getRegistration().then(r=>r?.update()).catch(()=>{})});
  }
  if(document.readyState==='complete')carry();else addEventListener('load',carry);
  /* the stadium loads first; everything else follows once the menu is up */
